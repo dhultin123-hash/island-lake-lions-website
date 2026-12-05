@@ -6,9 +6,21 @@
       "title": "Corn Fest",
       "description": "Sweet corn, music and summer fun at Water Tower Park.",
       "photos": [
-        { "src": "/images/gallery/placeholders/corn-fest-1.svg", "alt": "Corn Fest crowd", "caption": "Corn Fest at Water Tower Park" },
-        { "src": "/images/gallery/placeholders/corn-fest-2.svg", "alt": "Sweet corn being served", "caption": "Fresh sweet corn by the dozen" },
-        { "src": "/images/gallery/placeholders/corn-fest-3.svg", "alt": "Live music stage", "caption": "Live music all afternoon" }
+        {
+          "src": "/images/gallery/placeholders/corn-fest-1.svg",
+          "alt": "Corn Fest crowd",
+          "caption": "Corn Fest at Water Tower Park"
+        },
+        {
+          "src": "/images/gallery/placeholders/corn-fest-2.svg",
+          "alt": "Sweet corn being served",
+          "caption": "Fresh sweet corn by the dozen"
+        },
+        {
+          "src": "/images/gallery/placeholders/corn-fest-3.svg",
+          "alt": "Live music stage",
+          "caption": "Live music all afternoon"
+        }
       ]
     },
     {
@@ -16,9 +28,21 @@
       "title": "Ice Fishing Derby",
       "description": "Our signature winter fundraiser on Island Lake.",
       "photos": [
-        { "src": "/images/gallery/placeholders/ice-fishing-derby-1.svg", "alt": "Anglers on the ice", "caption": "Derby morning on the lake" },
-        { "src": "/images/gallery/placeholders/ice-fishing-derby-2.svg", "alt": "Prize-winning catch", "caption": "Weigh-in at the warming tent" },
-        { "src": "/images/gallery/placeholders/ice-fishing-derby-3.svg", "alt": "Kids division", "caption": "Kids' division winners" }
+        {
+          "src": "/images/gallery/placeholders/ice-fishing-derby-1.svg",
+          "alt": "Anglers on the ice",
+          "caption": "Derby morning on the lake"
+        },
+        {
+          "src": "/images/gallery/placeholders/ice-fishing-derby-2.svg",
+          "alt": "Prize-winning catch",
+          "caption": "Weigh-in at the warming tent"
+        },
+        {
+          "src": "/images/gallery/placeholders/ice-fishing-derby-3.svg",
+          "alt": "Kids division",
+          "caption": "Kids' division winners"
+        }
       ]
     },
     {
@@ -26,8 +50,21 @@
       "title": "Spaghetti Supper with Santa",
       "description": "Holiday dinner and photos with Santa.",
       "photos": [
-        { "src": "/images/gallery/placeholders/spaghetti-supper-santa-1.svg", "alt": "Santa with children", "caption": "Visiting with Santa" },
-        { "src": "/images/gallery/placeholders/spaghetti-supper-santa-2.svg", "alt": "Volunteers serving spaghetti", "caption": "Lions serving dinner" }
+        {
+          "src": "/images/gallery/spaghetti-supper-santa/2026-full-house.jpg",
+          "alt": "A packed community hall of families eating spaghetti at long red-covered tables",
+          "caption": "A full house for Spaghetti Supper with Santa, 2026"
+        },
+        {
+          "src": "/images/gallery/spaghetti-supper-santa/2026-crowd-santa.jpg",
+          "alt": "Families at dinner tables with Santa visiting beside a lit Christmas tree",
+          "caption": "Santa stopping by the tables"
+        },
+        {
+          "src": "/images/gallery/spaghetti-supper-santa/2026-serving-line.jpg",
+          "alt": "A smiling Lioness volunteer in a purple club shirt at the spaghetti serving line",
+          "caption": "Lioness volunteers keeping the spaghetti coming"
+        }
       ]
     },
     {
@@ -35,9 +72,21 @@
       "title": "Community Projects",
       "description": "Service projects, screenings and helping hands around Island Lake.",
       "photos": [
-        { "src": "https://static.wixstatic.com/media/970e05_4e5af2c210a04293b21ee8edba312dd5~mv2.jpg/v1/fill/w_1600,h_1200,al_c,q_85/970e05_4e5af2c210a04293b21ee8edba312dd5~mv2.jpg", "alt": "Island Lake Lions members together", "caption": "Island Lake Lions, April 2023" },
-        { "src": "/images/gallery/placeholders/community-projects-1.svg", "alt": "Vision screening", "caption": "Vision screenings for local students" },
-        { "src": "/images/gallery/placeholders/community-projects-2.svg", "alt": "Food drive donations", "caption": "Food drive for the local pantry" }
+        {
+          "src": "https://static.wixstatic.com/media/970e05_4e5af2c210a04293b21ee8edba312dd5~mv2.jpg/v1/fill/w_1600,h_1200,al_c,q_85/970e05_4e5af2c210a04293b21ee8edba312dd5~mv2.jpg",
+          "alt": "Island Lake Lions members together",
+          "caption": "Island Lake Lions, April 2023"
+        },
+        {
+          "src": "/images/gallery/placeholders/community-projects-1.svg",
+          "alt": "Vision screening",
+          "caption": "Vision screenings for local students"
+        },
+        {
+          "src": "/images/gallery/placeholders/community-projects-2.svg",
+          "alt": "Food drive donations",
+          "caption": "Food drive for the local pantry"
+        }
       ]
     }
   ]

@@ -2,17 +2,65 @@
   "_readme": "Lionism photo wall: fun, candid shots of Lions out serving, meeting and having a good time. Newest first. Put photos in public/images/lionism/ and reference them as '/images/lionism/your-photo.jpg'. tag must be one of the ids in 'tags'. date is optional (YYYY-MM or YYYY-MM-DD).",
   "intro": "Lionism is what happens when neighbors decide to show up. Here's what it looks like around Island Lake: rolling up our sleeves, sharing a laugh, and having a great time doing good.",
   "tags": [
-    { "id": "service", "label": "Serving" },
-    { "id": "meetings", "label": "Meetings" },
-    { "id": "fun", "label": "Having Fun" },
-    { "id": "out-and-about", "label": "Out & About" }
+    {
+      "id": "service",
+      "label": "Serving"
+    },
+    {
+      "id": "meetings",
+      "label": "Meetings"
+    },
+    {
+      "id": "fun",
+      "label": "Having Fun"
+    },
+    {
+      "id": "out-and-about",
+      "label": "Out & About"
+    }
   ],
   "photos": [
-    { "src": "https://static.wixstatic.com/media/970e05_4e5af2c210a04293b21ee8edba312dd5~mv2.jpg/v1/fill/w_1600,h_1200,al_c,q_85/970e05_4e5af2c210a04293b21ee8edba312dd5~mv2.jpg", "alt": "Island Lake Lions members together", "caption": "Lions night out", "date": "2023-04", "tag": "fun" },
-    { "src": "/images/gallery/placeholders/lionism-1.svg", "alt": "Placeholder photo", "caption": "Monthly meeting", "date": "", "tag": "meetings" },
-    { "src": "/images/gallery/placeholders/lionism-2.svg", "alt": "Placeholder photo", "caption": "Serving at a community event", "date": "", "tag": "service" },
-    { "src": "/images/gallery/placeholders/lionism-3.svg", "alt": "Placeholder photo", "caption": "Out and about in Island Lake", "date": "", "tag": "out-and-about" },
-    { "src": "/images/gallery/placeholders/lionism-4.svg", "alt": "Placeholder photo", "caption": "Lending a hand", "date": "", "tag": "service" },
-    { "src": "/images/gallery/placeholders/lionism-5.svg", "alt": "Placeholder photo", "caption": "Good times with good people", "date": "", "tag": "fun" }
+    {
+      "src": "/images/gallery/spaghetti-supper-santa/2026-serving-line.jpg",
+      "alt": "A smiling Lioness volunteer at the spaghetti serving line",
+      "caption": "Serving up smiles at Spaghetti Supper with Santa",
+      "date": "2026-12-05",
+      "tag": "service"
+    },
+    {
+      "src": "/images/gallery/spaghetti-supper-santa/2026-full-house.jpg",
+      "alt": "A packed hall of families at Spaghetti Supper with Santa",
+      "caption": "A full house for Santa night",
+      "date": "2026-12-05",
+      "tag": "fun"
+    },
+    {
+      "src": "https://static.wixstatic.com/media/970e05_4e5af2c210a04293b21ee8edba312dd5~mv2.jpg/v1/fill/w_1600,h_1200,al_c,q_85/970e05_4e5af2c210a04293b21ee8edba312dd5~mv2.jpg",
+      "alt": "Island Lake Lions members together",
+      "caption": "Lions night out",
+      "date": "2023-04",
+      "tag": "fun"
+    },
+    {
+      "src": "/images/gallery/placeholders/lionism-3.svg",
+      "alt": "Placeholder photo",
+      "caption": "Out and about in Island Lake",
+      "date": "",
+      "tag": "out-and-about"
+    },
+    {
+      "src": "/images/gallery/placeholders/lionism-4.svg",
+      "alt": "Placeholder photo",
+      "caption": "Lending a hand",
+      "date": "",
+      "tag": "service"
+    },
+    {
+      "src": "/images/gallery/placeholders/lionism-5.svg",
+      "alt": "Placeholder photo",
+      "caption": "Good times with good people",
+      "date": "",
+      "tag": "fun"
+    }
   ]
 }
