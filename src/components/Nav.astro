@@ -23,12 +23,12 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       </div>
     </div>
   </div>
-  <nav class="container-site flex h-18 items-center justify-between gap-6 py-3" aria-label="Main">
-    <a href="/" class="flex items-center gap-3">
-      <Emblem />
+  <nav class="container-site flex h-18 items-center justify-between gap-3 py-3 sm:gap-6" aria-label="Main">
+    <a href="/" class="flex shrink-0 items-center gap-2.5">
+      <Emblem class="h-10 w-10 sm:h-11 sm:w-11" />
       <span class="leading-tight">
-        <span class="block font-display text-lg font-extrabold text-lions-blue">Island Lake Lions</span>
-        <span class="block text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">We Serve · District 1-J</span>
+        <span class="block whitespace-nowrap font-display text-base font-extrabold text-lions-blue sm:text-lg">Island Lake Lions</span>
+        <span class="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500 sm:block">We Serve · District 1-J</span>
       </span>
     </a>
     <ul class="hidden items-center gap-1 lg:flex">
@@ -41,7 +41,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     </ul>
     <div class="flex items-center gap-2">
       <a href="/community#join" class="btn-ghost hidden !py-2.5 sm:inline-flex">Become a Lion</a>
-      <a href="/donate" class="btn-gold !py-2.5"><Icon name="heart" class="h-4 w-4" /> Donate</a>
+      <a href="/donate" class="btn-gold !px-4 !py-2.5 sm:!px-6"><Icon name="heart" class="h-4 w-4" /> <span class="hidden min-[380px]:inline">Donate</span><span class="sr-only min-[380px]:hidden">Donate</span></a>
       <button id="nav-toggle" class="rounded-lg p-2 text-lions-blue lg:hidden" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
         <Icon name="menu" class="h-6 w-6" />
       </button>
