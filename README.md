@@ -32,8 +32,10 @@ Images go in `public/images/` (`leadership/`, `events/`, `gallery/<album>/`, `sp
 
 ## Deploy to Cloudflare Pages
 
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → choose this repo.
-2. Framework preset: **Astro**. Build command `npm run build`, output directory `dist`.
-3. After the first deploy, Custom domains → add `islandlakelionsclub.com`.
+**Option A, Workers (Cloudflare's default "Import a repository" flow):** pick this repo, then set Build command `npm run build` and Deploy command `npx wrangler deploy`. The included `wrangler.jsonc` serves the `dist/` folder.
+
+**Option B, Pages:** Workers & Pages → Create → Pages tab → Import an existing Git repository. Framework preset **Astro**, or **None** if Astro isn't listed, with Build command `npm run build` and Build output directory `dist`.
+
+After the first deploy, go to Settings → Domains & Routes (Workers) or Custom domains (Pages) and add `islandlakelionsclub.com`.
 
 Every push to `main` redeploys automatically.
