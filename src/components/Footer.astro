@@ -1,0 +1,53 @@
+---
+import Emblem from './Emblem.astro';
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+const year = new Date().getFullYear();
+---
+<footer class="relative mt-24 overflow-hidden bg-lions-blue-dark text-white/80">
+  <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-lions-gold via-[#ffd84d] to-lions-gold"></div>
+  <div class="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
+    <div class="lg:col-span-1">
+      <div class="flex items-center gap-3">
+        <Emblem class="h-12 w-12" />
+        <div>
+          <p class="font-display text-lg font-extrabold text-white">{site.name}</p>
+          <p class="text-xs uppercase tracking-widest text-lions-gold">{site.district}</p>
+        </div>
+      </div>
+      <p class="mt-5 text-sm leading-relaxed">Neighbors serving neighbors in {site.city} through vision and hearing programs, youth support and community events.</p>
+      <a href={site.facebookUrl} target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/20"><Icon name="facebook" class="h-4 w-4" /> Follow us on Facebook</a>
+    </div>
+    <div>
+      <h3 class="text-sm font-bold uppercase tracking-widest text-lions-gold">Monthly Meetings</h3>
+      <p class="mt-4 font-semibold text-white">{site.meetings.schedule}</p>
+      {site.meetings.time && <p class="text-sm">{site.meetings.time}</p>}
+      {site.meetings.location && <p class="text-sm">{site.meetings.location}</p>}
+      <p class="mt-2 text-sm">{site.meetings.note}</p>
+    </div>
+    <div>
+      <h3 class="text-sm font-bold uppercase tracking-widest text-lions-gold">Explore</h3>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li><a class="hover:text-white" href="/events">Events Calendar</a></li>
+        <li><a class="hover:text-white" href="/leadership">Leadership & Roster</a></li>
+        <li><a class="hover:text-white" href="/photos">Photo Gallery</a></li>
+        <li><a class="hover:text-white" href="/donate">Donate & Sponsor</a></li>
+        <li><a class="hover:text-white" href="/community">Community & Membership</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-sm font-bold uppercase tracking-widest text-lions-gold">Our Foundation</h3>
+      <div class="mt-4 flex gap-3 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+        <Icon name="shield" class="mt-0.5 h-6 w-6 shrink-0 text-lions-gold" />
+        <p class="text-sm"><span class="font-semibold text-white">{site.foundation.name}</span> is a {site.foundation.status}. Donations are tax-deductible to the extent allowed by law.{site.foundation.ein && <> EIN {site.foundation.ein}.</>}</p>
+      </div>
+      {site.contactEmail && <a href={`mailto:${site.contactEmail}`} class="mt-4 flex items-center gap-2 text-sm hover:text-white"><Icon name="mail" class="h-4 w-4" /> {site.contactEmail}</a>}
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="container-site flex flex-col items-center justify-between gap-2 py-6 text-xs text-white/60 sm:flex-row">
+      <p>© {year} {site.name}. A member club of <a class="underline hover:text-white" href={site.lionsInternationalUrl} target="_blank" rel="noopener">Lions Clubs International</a>.</p>
+      <p>We Serve.</p>
+    </div>
+  </div>
+</footer>

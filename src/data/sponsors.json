@@ -1,0 +1,36 @@
+{
+  "_readme": "Sponsor tiers and current sponsors. Add logos to public/images/sponsors/ and reference them as '/images/sponsors/name.png'.",
+  "tiers": [
+    {
+      "id": "platinum",
+      "name": "Platinum Pride",
+      "price": "$2,500+",
+      "highlight": true,
+      "perks": ["Logo on all event banners & flyers", "Featured on homepage", "Booth space at Corn Fest", "4 Dinner Dance tickets", "Social media spotlight"]
+    },
+    {
+      "id": "gold",
+      "name": "Gold Mane",
+      "price": "$1,000",
+      "highlight": false,
+      "perks": ["Logo on event banners", "Listed on Sponsors page", "2 Dinner Dance tickets", "Social media thank-you"]
+    },
+    {
+      "id": "silver",
+      "name": "Silver Paw",
+      "price": "$500",
+      "highlight": false,
+      "perks": ["Name on event flyers", "Listed on Sponsors page", "Social media thank-you"]
+    },
+    {
+      "id": "community",
+      "name": "Community Cub",
+      "price": "$250",
+      "highlight": false,
+      "perks": ["Listed on Sponsors page", "Certificate of appreciation"]
+    }
+  ],
+  "sponsors": [
+    { "name": "Your Business Here", "tier": "platinum", "logo": "", "url": "" }
+  ]
+}

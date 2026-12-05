@@ -1,0 +1,11 @@
+---
+// Simple club emblem. To use the official Lions logo instead, add public/images/lions-logo.png
+// and swap this component's markup for an <img>.
+interface Props { class?: string }
+const { class: cls = 'h-11 w-11' } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 48 48" aria-hidden="true">
+  <circle cx="24" cy="24" r="23" fill="#00338D" stroke="#EBB700" stroke-width="2" />
+  <circle cx="24" cy="24" r="17.5" fill="none" stroke="#EBB700" stroke-width="1" opacity=".6" />
+  <path d="M17 13h5v17h9v5H17z" fill="#EBB700" />
+</svg>

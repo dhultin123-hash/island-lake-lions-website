@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+import { type ClubEvent, formatDate, monthShort, dayNum, timeRange, googleCalendarUrl, icsDataUrl, mapsUrl } from '../lib/events';
+interface Props { event: ClubEvent; compact?: boolean }
+const { event: e, compact = false } = Astro.props;
+const isLioness = e.category === 'lioness';
+const map = mapsUrl(e);
+const fallbackBg = isLioness ? 'from-lioness to-lions-blue' : 'from-lions-blue to-[#0a4fc4]';
+---
+<article class="card card-hover group flex flex-col overflow-hidden" data-event data-category={e.category} data-fundraiser={String(e.fundraiser)} data-date={e.date}>
+  <div class="relative aspect-[16/9] overflow-hidden">
+    {e.flyer ? (
+      <img src={e.flyer} alt={`${e.title} flyer`} loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+    ) : (
+      <div class={`flex h-full w-full items-end bg-gradient-to-br ${fallbackBg} p-5`}>
+        <svg class="absolute -right-8 -top-8 h-40 w-40 text-white/10" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="8"/></svg>
+        <p class="relative flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-lions-gold"><span class="font-display text-4xl font-extrabold normal-case tracking-normal text-white/95">{monthShort(e.date)}</span> {isLioness ? 'Lioness Branch' : 'Island Lake Lions'}</p>
+      </div>
+    )}
+    <div class="absolute left-4 top-4 flex w-14 flex-col items-center rounded-xl bg-white py-1.5 shadow-lg">
+      <span class="text-[11px] font-bold uppercase tracking-wider text-lions-gold">{monthShort(e.date)}</span>
+      <span class="font-display text-xl font-extrabold leading-none text-lions-blue">{dayNum(e.date)}</span>
+    </div>
+    <div class="absolute right-4 top-4 flex gap-1.5">
+      <span class:list={['rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide shadow', isLioness ? 'bg-lioness text-white' : 'bg-lions-blue text-white']}>{isLioness ? 'Lioness' : 'Lions'}</span>
+      {e.fundraiser && <span class="rounded-full bg-lions-gold px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-lions-blue-dark shadow">Fundraiser</span>}
+    </div>
+  </div>
+  <div class="flex flex-1 flex-col p-6">
+    <h3 class="text-xl font-bold text-lions-blue">{e.title}</h3>
+    <ul class="mt-3 space-y-1.5 text-sm text-slate-600">
+      <li class="flex items-center gap-2"><Icon name="calendar" class="h-4 w-4 text-lions-gold" />{formatDate(e.date)}</li>
+      {timeRange(e) && <li class="flex items-center gap-2"><Icon name="clock" class="h-4 w-4 text-lions-gold" />{timeRange(e)}</li>}
+      <li class="flex items-center gap-2"><Icon name="pin" class="h-4 w-4 text-lions-gold" />
+        {map ? <a href={map} target="_blank" rel="noopener" class="hover:text-lions-blue hover:underline">{e.location}</a> : <span>{e.location}</span>}
+      </li>
+      {e.price && <li class="flex items-center gap-2"><Icon name="ticket" class="h-4 w-4 text-lions-gold" />{e.price}</li>}
+    </ul>
+    {!compact && <p class="mt-4 text-sm leading-relaxed text-slate-600">{e.description}</p>}
+    <div class="mt-auto pt-5">
+      <details class="group/cal relative">
+        <summary class="btn-ghost w-full cursor-pointer list-none !py-2.5 [&::-webkit-details-marker]:hidden"><Icon name="plus" class="h-4 w-4" /> Add to Calendar</summary>
+        <div class="absolute bottom-full left-0 right-0 z-10 mb-2 overflow-hidden rounded-xl bg-white text-sm shadow-card-hover ring-1 ring-slate-200">
+          <a href={googleCalendarUrl(e)} target="_blank" rel="noopener" class="block px-4 py-2.5 hover:bg-lions-blue-light">Google Calendar</a>
+          <a href={icsDataUrl(e)} download={`${e.id}.ics`} class="block px-4 py-2.5 hover:bg-lions-blue-light">Apple / Outlook (.ics)</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>

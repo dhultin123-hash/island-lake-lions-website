@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+const { formspreeId, giscus } = site.integrations;
+const formAction = formspreeId ? `https://formspree.io/f/${formspreeId}` : site.contactEmail ? `mailto:${site.contactEmail}` : '';
+const fbSrc = `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(site.facebookPageForEmbed)}&tabs=timeline%2Cevents&width=500&height=700&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true`;
+const giscusReady = giscus.repo && giscus.repoId && giscus.categoryId;
+---
+<Base title="Community & Membership" description="Follow the Island Lake Lions on Facebook, apply to become a Lion, and join our community discussion board.">
+  <PageHeader eyebrow="Community" title="Stay connected. Get involved." subtitle="Follow along on Facebook, share ideas for our next project, or take the first step toward becoming a Lion." />
+
+  <section class="container-site grid gap-10 py-16 lg:grid-cols-5">
+    <!-- Membership form -->
+    <div id="join" class="scroll-mt-28 lg:col-span-3">
+      <div class="card overflow-hidden">
+        <div class="bg-gradient-to-r from-lions-blue to-[#0a4fc4] px-8 py-8 text-white">
+          <p class="eyebrow">Membership Inquiry</p>
+          <h2 class="mt-2 text-3xl font-extrabold">Become a Lion</h2>
+          <p class="mt-2 text-white/80">Tell us a little about yourself and a member will reach out to invite you to our next meeting ({site.meetings.schedule.toLowerCase()}).</p>
+        </div>
+        <form id="join-form" class="grid gap-5 p-8 sm:grid-cols-2" action={formAction || undefined} method="POST" enctype={formAction.startsWith('mailto:') ? 'text/plain' : undefined}>
+          <input type="hidden" name="_subject" value="New 'Become a Lion' inquiry" />
+          <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+          <div><label class="label" for="f-first">First name</label><input class="input" id="f-first" name="first_name" required autocomplete="given-name" /></div>
+          <div><label class="label" for="f-last">Last name</label><input class="input" id="f-last" name="last_name" required autocomplete="family-name" /></div>
+          <div><label class="label" for="f-email">Email</label><input class="input" id="f-email" type="email" name="email" required autocomplete="email" /></div>
+          <div><label class="label" for="f-phone">Phone <span class="font-normal text-slate-400">(optional)</span></label><input class="input" id="f-phone" type="tel" name="phone" autocomplete="tel" /></div>
+          <div class="sm:col-span-2"><label class="label" for="f-town">Town</label><input class="input" id="f-town" name="town" placeholder="Island Lake" autocomplete="address-level2" /></div>
+          <fieldset class="sm:col-span-2">
+            <legend class="label">I'm interested in</legend>
+            <div class="flex flex-wrap gap-3">
+              {['Joining the Lions', 'Joining the Lioness Branch', 'Volunteering at an event', 'Sponsoring an event'].map((o) => (
+                <label class="flex cursor-pointer items-center gap-2 rounded-full bg-slate-50 px-4 py-2 text-sm ring-1 ring-slate-200 has-[:checked]:bg-lions-blue-light has-[:checked]:text-lions-blue has-[:checked]:ring-lions-blue">
+                  <input type="checkbox" name="interests" value={o} class="h-4 w-4 accent-lions-blue" /> {o}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div class="sm:col-span-2"><label class="label" for="f-msg">Anything you'd like us to know?</label><textarea class="input min-h-32" id="f-msg" name="message" placeholder="Causes you care about, skills you'd like to share, questions..."></textarea></div>
+          <div class="flex flex-col items-start gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-xs text-slate-500">We'll only use your information to contact you about membership.</p>
+            <button type="submit" class="btn-gold !px-8">Send my inquiry <Icon name="arrow" class="h-4 w-4" /></button>
+          </div>
+          <p id="form-status" class="hidden rounded-xl p-4 text-sm font-semibold sm:col-span-2" role="status"></p>
+          {!formAction && <p class="rounded-xl bg-lions-gold-light p-4 text-sm text-slate-700 sm:col-span-2"><strong>Setup note:</strong> add a Formspree form ID or contact email in <code>src/data/site.json</code> to start receiving inquiries.</p>}
+        </form>
+      </div>
+    </div>
+
+    <!-- Facebook -->
+    <aside class="lg:col-span-2">
+      <div class="card overflow-hidden">
+        <div class="flex items-center justify-between bg-[#1877F2] px-6 py-4 text-white">
+          <p class="flex items-center gap-2 font-display font-bold"><Icon name="facebook" class="h-5 w-5" /> Latest on Facebook</p>
+          <a href={site.facebookUrl} target="_blank" rel="noopener" class="text-sm font-semibold underline-offset-2 hover:underline">Follow</a>
+        </div>
+        <div class="flex justify-center bg-white p-4">
+          <iframe title="Island Lake Lions Club Facebook feed" src={fbSrc} width="500" height="700" class="h-[700px] w-full max-w-[500px] border-0" scrolling="no" allowfullscreen loading="lazy" allow="encrypted-media; clipboard-write; picture-in-picture; web-share"></iframe>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Discussions -->
+  <section class="bg-white py-20">
+    <div class="container-site">
+      <SectionHeading eyebrow="Discussion Board" title="Club ideas & event planning" subtitle="Share a service idea, volunteer for a shift, or help plan our next event. Sign in with a free GitHub account to post." />
+      <div class="mt-10">
+        {giscusReady ? (
+          <div class="card p-6 sm:p-8">
+            <script src="https://giscus.app/client.js"
+              data-repo={giscus.repo} data-repo-id={giscus.repoId} data-category={giscus.category} data-category-id={giscus.categoryId}
+              data-mapping="specific" data-term="Club Ideas & Event Planning" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0"
+              data-input-position="top" data-theme="light" data-lang="en" data-loading="lazy" crossorigin="anonymous" async is:inline></script>
+          </div>
+        ) : (
+          <div class="embed-placeholder">
+            <Icon name="chat" class="h-10 w-10 text-lions-blue" />
+            <p class="font-display text-lg font-bold text-lions-blue">Discussion board coming soon</p>
+            <p class="max-w-lg text-sm text-slate-600">This section is ready for Giscus. Enable Discussions on the GitHub repo, generate the settings at giscus.app, and paste them into <code class="rounded bg-white px-1.5 py-0.5 text-xs">src/data/site.json</code>.</p>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Submit to Formspree with fetch for an in-page thank-you (falls back to normal POST without JS).
+  const form = document.getElementById('join-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+  form?.addEventListener('submit', async (e) => {
+    const action = form.getAttribute('action') || '';
+    if (!action.startsWith('https://formspree.io')) {
+      if (!action) { e.preventDefault(); show('Our inquiry form is being set up. Please message us on Facebook in the meantime.', false); }
+      return;
+    }
+    e.preventDefault();
+    const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+    btn.disabled = true;
+    try {
+      const res = await fetch(action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error();
+      form.reset();
+      show("Thank you! A Lion will be in touch soon. We can't wait to meet you.", true);
+    } catch {
+      show('Something went wrong. Please try again, or message us on Facebook.', false);
+    } finally { btn.disabled = false; }
+  });
+  function show(msg: string, ok: boolean) {
+    if (!status) return;
+    status.textContent = msg;
+    status.className = `rounded-xl p-4 text-sm font-semibold sm:col-span-2 ${ok ? 'bg-green-50 text-green-800' : 'bg-red-50 text-red-800'}`;
+  }
+</script>

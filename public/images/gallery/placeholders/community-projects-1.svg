@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<defs><linearGradient id="g" gradientTransform="rotate(37 .5 .5)"><stop offset="0" stop-color="#00338D"/><stop offset="1" stop-color="#7A2E8E"/></linearGradient></defs>
+<rect width="1200" height="900" fill="url(#g)"/>
+<circle cx="460" cy="270" r="320" fill="#fff" opacity=".06"/>
+<circle cx="860" cy="700" r="220" fill="#EBB700" opacity=".12"/>
+<g transform="translate(600 400)" fill="none" stroke="#EBB700" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<rect x="-90" y="-60" width="180" height="130" rx="18"/><circle cx="0" cy="5" r="38"/><path d="M-40 -60l18 -26h44l18 26"/></g>
+<text x="600" y="560" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="54" font-weight="800" fill="#fff">Community Projects</text>
+<text x="600" y="620" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="28" fill="#fff" opacity=".75">Photo coming soon</text>
+</svg>

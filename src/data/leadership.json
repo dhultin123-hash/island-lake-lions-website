@@ -1,0 +1,65 @@
+{
+  "_readme": "Leadership for the current Lions year. Leave name empty until filled; the card shows a gold initials badge. photo is optional: put headshots in public/images/leadership/ and use '/images/leadership/first-last.jpg'.",
+  "lionsYear": "2026–2027",
+  "tiers": [
+    {
+      "id": "executive",
+      "title": "Executive Officers",
+      "description": "Elected officers who lead the club's service and operations.",
+      "accent": "gold",
+      "people": [
+        { "name": "", "role": "President", "bio": "Leads club meetings and sets the service vision for the year.", "photo": "", "email": "" },
+        { "name": "", "role": "1st Vice President", "bio": "Supports the President and oversees committee activity.", "photo": "", "email": "" },
+        { "name": "", "role": "Secretary", "bio": "Keeps minutes, membership records and monthly reports.", "photo": "", "email": "" },
+        { "name": "", "role": "Treasurer", "bio": "Manages club and foundation finances and reporting.", "photo": "", "email": "" }
+      ]
+    },
+    {
+      "id": "board",
+      "title": "Board of Directors",
+      "description": "Guides club policy, budgets and long-range planning.",
+      "accent": "blue",
+      "people": [
+        { "name": "", "role": "Immediate Past President", "bio": "", "photo": "", "email": "" },
+        { "name": "", "role": "Membership Chair", "bio": "Welcomes new members and leads recruitment.", "photo": "", "email": "" },
+        { "name": "", "role": "Service Chair", "bio": "Coordinates hands-on community service projects.", "photo": "", "email": "" },
+        { "name": "", "role": "Marketing Chair", "bio": "Shares our story online and around town.", "photo": "", "email": "" },
+        { "name": "", "role": "Lion Tamer", "bio": "Keeps meetings running smoothly.", "photo": "", "email": "" },
+        { "name": "", "role": "Tail Twister", "bio": "Brings the fun (and the fines) to every meeting.", "photo": "", "email": "" }
+      ]
+    },
+    {
+      "id": "lioness",
+      "title": "Lioness Branch Officers",
+      "description": "The Lioness Branch leads several of our signature community events.",
+      "accent": "lioness",
+      "people": [
+        { "name": "", "role": "Lioness President", "bio": "", "photo": "", "email": "" },
+        { "name": "", "role": "Lioness Vice President", "bio": "", "photo": "", "email": "" },
+        { "name": "", "role": "Lioness Secretary", "bio": "", "photo": "", "email": "" },
+        { "name": "", "role": "Lioness Treasurer", "bio": "", "photo": "", "email": "" }
+      ]
+    },
+    {
+      "id": "chairs",
+      "title": "Event Committee Chairs",
+      "description": "The volunteers who make our traditions happen.",
+      "accent": "slate",
+      "people": [
+        { "name": "", "role": "Ice Fishing Derby Chair", "bio": "", "photo": "", "email": "" },
+        { "name": "", "role": "Corn Fest Chair", "bio": "", "photo": "", "email": "" },
+        { "name": "", "role": "Pancake Breakfast Chair", "bio": "", "photo": "", "email": "" },
+        { "name": "", "role": "Dinner Dance Chair", "bio": "", "photo": "", "email": "" },
+        { "name": "", "role": "Spaghetti Supper Chair", "bio": "", "photo": "", "email": "" },
+        { "name": "", "role": "Vision & Hearing Chair", "bio": "", "photo": "", "email": "" }
+      ]
+    }
+  ],
+  "roster": {
+    "_readme": "Full member roster shown at the bottom of the Leadership page. Add one entry per member. since is the year they joined (optional).",
+    "show": true,
+    "members": [
+      { "name": "", "since": "", "branch": "Lions" }
+    ]
+  }
+}

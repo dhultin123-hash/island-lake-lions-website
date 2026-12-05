@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import EventCard from '../components/EventCard.astro';
+import Icon from '../components/Icon.astro';
+import { allEvents, parseDate } from '../lib/events';
+
+const events = allEvents();
+// Build a 12-month "year at a glance" starting from the first event's month.
+const first = events.length ? parseDate(events[0].date) : new Date();
+const months = Array.from({ length: 12 }, (_, i) => {
+  const d = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + i, 1, 12));
+  const key = d.toISOString().slice(0, 7);
+  return {
+    key,
+    label: d.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }),
+    year: d.getUTCFullYear(),
+    events: events.filter((e) => e.date.startsWith(key)),
+  };
+});
+const tabs = [
+  { id: 'all', label: 'All Events' },
+  { id: 'lions', label: 'Lions Events' },
+  { id: 'lioness', label: 'Lioness Branch' },
+  { id: 'fundraiser', label: 'Fundraisers' },
+];
+---
+<Base title="Events" description="Island Lake Lions and Lioness Branch events: Ice Fishing Derby, Corn Fest, Pancake Breakfast, Spaghetti Supper with Santa and more.">
+  <PageHeader eyebrow="Events Calendar" title="A year of Island Lake traditions" subtitle="From the Ice Fishing Derby to Spaghetti Supper with Santa, here's where you'll find the Lions and the Lioness Branch all year long." />
+
+  <section class="container-site -mt-8 relative z-10">
+    <div class="card flex flex-wrap items-center justify-center gap-2 p-3 sm:justify-start" role="tablist" aria-label="Filter events">
+      {tabs.map((t, i) => (
+        <button type="button" role="tab" class="tab" data-filter={t.id} aria-selected={i === 0 ? 'true' : 'false'}>{t.label}</button>
+      ))}
+      <label class="ml-auto hidden items-center gap-2 pr-3 text-sm text-slate-600 sm:flex">
+        <input id="show-past" type="checkbox" class="h-4 w-4 rounded accent-lions-blue" /> Show past events
+      </label>
+    </div>
+  </section>
+
+  <!-- Year at a glance -->
+  <section class="container-site mt-12">
+    <div class="flex items-center gap-3">
+      <Icon name="calendar" class="h-6 w-6 text-lions-gold" />
+      <h2 class="text-2xl font-extrabold text-lions-blue">Year at a glance</h2>
+    </div>
+    <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      {months.map((m) => (
+        <div class="card flex min-h-32 flex-col p-4" data-month>
+          <p class="flex items-baseline justify-between">
+            <span class="font-display text-lg font-extrabold text-lions-blue">{m.label}</span>
+            <span class="text-xs font-semibold text-slate-400">{m.year}</span>
+          </p>
+          <ul class="mt-3 space-y-1.5">
+            {m.events.map((e) => (
+              <li data-event-chip data-category={e.category} data-fundraiser={String(e.fundraiser)}>
+                <a href={`#${e.id}`} class:list={['block truncate rounded-md px-2 py-1 text-xs font-semibold transition hover:opacity-80', e.category === 'lioness' ? 'bg-lioness-light text-lioness' : 'bg-lions-blue-light text-lions-blue']} title={e.title}>
+                  {parseDate(e.date).getUTCDate()} · {e.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {m.events.length === 0 && <p class="mt-3 text-xs text-slate-400">No events yet</p>}
+        </div>
+      ))}
+    </div>
+    <div class="mt-4 flex flex-wrap gap-4 text-xs font-semibold text-slate-500">
+      <span class="flex items-center gap-1.5"><span class="h-3 w-3 rounded bg-lions-blue-light ring-1 ring-lions-blue/30"></span> Lions</span>
+      <span class="flex items-center gap-1.5"><span class="h-3 w-3 rounded bg-lioness-light ring-1 ring-lioness/30"></span> Lioness Branch</span>
+    </div>
+  </section>
+
+  <!-- Card list -->
+  <section class="container-site mt-16">
+    <h2 class="text-2xl font-extrabold text-lions-blue">Event details</h2>
+    <div id="event-grid" class="mt-6 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {events.map((e) => <div id={e.id} class="scroll-mt-32" data-event-wrap data-category={e.category} data-fundraiser={String(e.fundraiser)} data-date={e.date}><EventCard event={e} /></div>)}
+    </div>
+    <div id="no-events" class="embed-placeholder mt-6 hidden">
+      <p class="font-semibold text-lions-blue">No events in this category right now.</p>
+      <p class="text-sm text-slate-600">Check back soon, or follow us on Facebook for the latest.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const wraps = document.querySelectorAll<HTMLElement>('[data-event-wrap]');
+  const chips = document.querySelectorAll<HTMLElement>('[data-event-chip]');
+  const showPast = document.getElementById('show-past') as HTMLInputElement | null;
+  const empty = document.getElementById('no-events');
+  const today = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD
+  let filter = new URLSearchParams(location.search).get('filter') || 'all';
+
+  const matches = (el: HTMLElement) =>
+    filter === 'all' || (filter === 'fundraiser' ? el.dataset.fundraiser === 'true' : el.dataset.category === filter);
+
+  function apply() {
+    let shown = 0;
+    wraps.forEach((w) => {
+      const visible = matches(w) && (showPast?.checked || (w.dataset.date ?? '') >= today);
+      w.hidden = !visible;
+      if (visible) shown++;
+    });
+    chips.forEach((c) => { c.style.opacity = matches(c) ? '1' : '0.25'; });
+    empty?.classList.toggle('hidden', shown > 0);
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.filter === filter)));
+  }
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    filter = t.dataset.filter || 'all';
+    const url = new URL(location.href);
+    filter === 'all' ? url.searchParams.delete('filter') : url.searchParams.set('filter', filter);
+    history.replaceState(null, '', url);
+    apply();
+  }));
+  showPast?.addEventListener('change', apply);
+  apply();
+</script>

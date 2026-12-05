@@ -1,0 +1,61 @@
+{
+  "_readme": "Club-wide settings. Fill in the blank IDs below to switch on Formspree, Zeffy, PayPal and Giscus. Leave a value empty to show a friendly placeholder instead.",
+  "name": "Island Lake Lions Club",
+  "shortName": "Island Lake Lions",
+  "district": "District 1-J",
+  "city": "Island Lake, Illinois",
+  "tagline": "We Serve",
+  "founded": "",
+  "contactEmail": "",
+  "phone": "",
+  "facebookUrl": "https://www.facebook.com/IslandLakeLionsClub",
+  "facebookPageForEmbed": "https://www.facebook.com/IslandLakeLionsClub",
+  "lionsInternationalUrl": "https://www.lionsclubs.org",
+  "foundation": {
+    "name": "Lions of Island Lake Foundation",
+    "status": "501(c)(3) nonprofit",
+    "ein": ""
+  },
+  "meetings": {
+    "schedule": "3rd Wednesday of every month",
+    "time": "",
+    "location": "",
+    "note": "Guests are always welcome. Reach out and we'll save you a seat."
+  },
+  "images": {
+    "hero": "https://static.wixstatic.com/media/970e05_4e5af2c210a04293b21ee8edba312dd5~mv2.jpg/v1/fill/w_1920,h_1080,al_c,q_85/970e05_4e5af2c210a04293b21ee8edba312dd5~mv2.jpg",
+    "donate": "https://static.wixstatic.com/media/970e05_ac71d4b782734e85816f1a8ac4504ae0~mv2.png/v1/fill/w_1200,h_675,al_c,q_85/970e05_ac71d4b782734e85816f1a8ac4504ae0~mv2.png",
+    "join": "https://static.wixstatic.com/media/970e05_e5f0a6996e8e4c09980000b9135ac46f~mv2.jpg/v1/fill/w_1200,h_675,al_c,q_85/970e05_e5f0a6996e8e4c09980000b9135ac46f~mv2.jpg"
+  },
+  "featuredCampaign": {
+    "eyebrow": "Now Fundraising",
+    "title": "Annual Ice Fishing Derby",
+    "date": "Saturday, February 13, 2027",
+    "description": "Our biggest winter tradition is back on the ice. Every ticket, raffle entry and sponsorship goes straight to local vision screenings, hearing aids and neighbors in need.",
+    "goal": 15000,
+    "raised": 6200,
+    "ctaLabel": "Sponsor the Derby",
+    "ctaHref": "/donate#sponsor"
+  },
+  "impact": [
+    { "value": "1,200+", "label": "Kids' vision screenings", "icon": "eye" },
+    { "value": "85", "label": "Hearing aids & eyeglasses provided", "icon": "ear" },
+    { "value": "$40K+", "label": "Returned to our community each year", "icon": "heart" },
+    { "value": "3,000+", "label": "Volunteer hours served", "icon": "hands" }
+  ],
+  "integrations": {
+    "_formspree": "Create a free form at formspree.io and paste its ID (the part after /f/), e.g. xyzabcd",
+    "formspreeId": "",
+    "_zeffy": "In Zeffy: your donation form > Share > Embed. Paste only the iframe src URL here.",
+    "zeffyEmbedUrl": "",
+    "_paypal": "Optional. A PayPal donate link, e.g. https://www.paypal.com/donate/?hosted_button_id=XXXX",
+    "paypalDonateUrl": "",
+    "_giscus": "Generate these at giscus.app after enabling Discussions on the GitHub repo.",
+    "giscus": {
+      "repo": "",
+      "repoId": "",
+      "category": "General",
+      "categoryId": ""
+    }
+  }
+}

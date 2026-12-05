@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import data from '../data/albums.json';
+const photos = data.albums.flatMap((a) => a.photos.map((p) => ({ ...p, album: a.id, albumTitle: a.title })));
+---
+<Base title="Photo Gallery" description="Photos from Island Lake Lions events: Corn Fest, Ice Fishing Derby, Spaghetti Supper with Santa and community service projects.">
+  <PageHeader eyebrow="Photo Gallery" title="Moments of service" subtitle="Snapshots from our events and service projects around Island Lake." />
+
+  <section class="container-site -mt-8 relative z-10">
+    <div class="card flex flex-wrap justify-center gap-2 p-3 sm:justify-start" role="tablist" aria-label="Filter albums">
+      <button class="tab" role="tab" data-album="all" aria-selected="true">All Photos</button>
+      {data.albums.map((a) => <button class="tab" role="tab" data-album={a.id} aria-selected="false">{a.title}</button>)}
+    </div>
+  </section>
+
+  <section class="container-site mt-10">
+    <p id="album-desc" class="text-slate-600"></p>
+    <div class="mt-6 columns-1 gap-5 sm:columns-2 lg:columns-3">
+      {photos.map((p, i) => (
+        <figure class="group mb-5 break-inside-avoid" data-photo data-album={p.album}>
+          <button type="button" class="relative block w-full overflow-hidden rounded-2xl shadow-card ring-1 ring-slate-900/5" data-index={i} aria-label={`Open photo: ${p.caption || p.alt}`}>
+            <img src={p.src} alt={p.alt} loading="lazy" class="w-full transition duration-500 group-hover:scale-105" />
+            <span class="absolute inset-0 flex items-end bg-gradient-to-t from-lions-blue-dark/80 via-transparent to-transparent p-4 opacity-0 transition group-hover:opacity-100">
+              <span class="text-left text-sm font-semibold text-white">{p.caption}<span class="block text-xs font-medium text-lions-gold">{p.albumTitle}</span></span>
+            </span>
+          </button>
+        </figure>
+      ))}
+    </div>
+    <div class="embed-placeholder mt-6">
+      <Icon name="camera" class="h-8 w-8 text-lions-blue" />
+      <p class="font-semibold text-lions-blue">Have photos from a Lions event?</p>
+      <p class="max-w-md text-sm text-slate-600">Share them on our <a href="/community" class="font-semibold underline">Facebook page</a> or send them to a club officer and we'll add them here.</p>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <dialog id="lightbox" class="m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-lions-blue-dark/90 backdrop:backdrop-blur-sm">
+    <div class="relative flex h-[100dvh] w-[100vw] items-center justify-center p-4 sm:p-12">
+      <button id="lb-close" class="absolute right-4 top-4 rounded-full bg-white/10 p-3 text-white hover:bg-white/20" aria-label="Close"><Icon name="close" class="h-6 w-6" /></button>
+      <button id="lb-prev" class="absolute left-2 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 sm:left-6" aria-label="Previous photo"><Icon name="chevronLeft" class="h-7 w-7" /></button>
+      <figure class="flex max-h-full flex-col items-center">
+        <img id="lb-img" src="" alt="" class="max-h-[80vh] max-w-[85vw] rounded-xl object-contain shadow-2xl" />
+        <figcaption class="mt-4 text-center text-white"><span id="lb-cap" class="font-semibold"></span> <span id="lb-count" class="ml-2 text-sm text-white/60"></span></figcaption>
+      </figure>
+      <button id="lb-next" class="absolute right-2 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 sm:right-6" aria-label="Next photo"><Icon name="chevronRight" class="h-7 w-7" /></button>
+    </div>
+  </dialog>
+</Base>
+
+<script define:vars={{ albums: data.albums.map((a) => ({ id: a.id, description: a.description })) }}>
+  const tabs = document.querySelectorAll('[data-album][role="tab"]');
+  const figs = [...document.querySelectorAll('[data-photo]')];
+  const desc = document.getElementById('album-desc');
+  const dlg = document.getElementById('lightbox');
+  const img = document.getElementById('lb-img');
+  const cap = document.getElementById('lb-cap');
+  const count = document.getElementById('lb-count');
+  let current = 0;
+
+  const visible = () => figs.filter((f) => !f.hidden);
+
+  function setAlbum(id) {
+    figs.forEach((f) => (f.hidden = id !== 'all' && f.dataset.album !== id));
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.album === id)));
+    desc.textContent = id === 'all' ? '' : albums.find((a) => a.id === id)?.description ?? '';
+  }
+  function show(i) {
+    const list = visible();
+    current = (i + list.length) % list.length;
+    const pic = list[current].querySelector('img');
+    const text = list[current].querySelector('button span span')?.firstChild?.textContent ?? '';
+    img.src = pic.src; img.alt = pic.alt; cap.textContent = text || pic.alt;
+    count.textContent = `${current + 1} / ${list.length}`;
+  }
+  tabs.forEach((t) => t.addEventListener('click', () => setAlbum(t.dataset.album)));
+  figs.forEach((f) => f.querySelector('button').addEventListener('click', () => { show(visible().indexOf(f)); dlg.showModal(); }));
+  document.getElementById('lb-prev').addEventListener('click', () => show(current - 1));
+  document.getElementById('lb-next').addEventListener('click', () => show(current + 1));
+  document.getElementById('lb-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target === dlg.firstElementChild) dlg.close(); });
+  document.addEventListener('keydown', (e) => {
+    if (!dlg.open) return;
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+</script>

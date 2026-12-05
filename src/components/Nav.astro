@@ -1,0 +1,65 @@
+---
+import Emblem from './Emblem.astro';
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/events', label: 'Events' },
+  { href: '/leadership', label: 'Leadership' },
+  { href: '/photos', label: 'Photos' },
+  { href: '/community', label: 'Community' },
+];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="sticky top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur-lg">
+  <div class="hidden bg-lions-blue text-white/90 md:block">
+    <div class="container-site flex h-9 items-center justify-between text-xs">
+      <p><span class="font-semibold text-lions-gold">{site.district}</span> · Lions Clubs International · {site.city}</p>
+      <div class="flex items-center gap-5">
+        <p>Meetings: {site.meetings.schedule}</p>
+        <a href={site.facebookUrl} target="_blank" rel="noopener" class="flex items-center gap-1.5 hover:text-lions-gold"><Icon name="facebook" class="h-3.5 w-3.5" /> Facebook</a>
+      </div>
+    </div>
+  </div>
+  <nav class="container-site flex h-18 items-center justify-between gap-6 py-3" aria-label="Main">
+    <a href="/" class="flex items-center gap-3">
+      <Emblem />
+      <span class="leading-tight">
+        <span class="block font-display text-lg font-extrabold text-lions-blue">Island Lake Lions</span>
+        <span class="block text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">We Serve · District 1-J</span>
+      </span>
+    </a>
+    <ul class="hidden items-center gap-1 lg:flex">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}
+            class:list={['relative rounded-full px-4 py-2 text-sm font-semibold transition', isActive(l.href) ? 'text-lions-blue bg-lions-blue-light' : 'text-slate-600 hover:text-lions-blue']}>{l.label}</a>
+        </li>
+      ))}
+    </ul>
+    <div class="flex items-center gap-2">
+      <a href="/community#join" class="btn-ghost hidden !py-2.5 sm:inline-flex">Become a Lion</a>
+      <a href="/donate" class="btn-gold !py-2.5"><Icon name="heart" class="h-4 w-4" /> Donate</a>
+      <button id="nav-toggle" class="rounded-lg p-2 text-lions-blue lg:hidden" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <Icon name="menu" class="h-6 w-6" />
+      </button>
+    </div>
+  </nav>
+  <div id="mobile-nav" class="hidden border-t border-slate-200 bg-white lg:hidden">
+    <ul class="container-site flex flex-col gap-1 py-4">
+      {[...links, { href: '/donate', label: 'Donate & Sponsor' }].map((l) => (
+        <li><a href={l.href} class:list={['block rounded-xl px-4 py-3 font-semibold', isActive(l.href) ? 'bg-lions-blue-light text-lions-blue' : 'text-slate-700 hover:bg-slate-50']}>{l.label}</a></li>
+      ))}
+      <li class="pt-2"><a href="/community#join" class="btn-blue w-full">Become a Lion</a></li>
+    </ul>
+  </div>
+</header>
+<script>
+  const btn = document.getElementById('nav-toggle');
+  const menu = document.getElementById('mobile-nav');
+  btn?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden') === false;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+</script>
