@@ -5,7 +5,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import Icon from '../components/Icon.astro';
 import site from '../data/site.json';
 const { formspreeId, giscus } = site.integrations;
-const formAction = formspreeId ? `https://formspree.io/f/${formspreeId}` : site.contactEmail ? `mailto:${site.contactEmail}` : '';
+const formAction = formspreeId ? `https://formspree.io/f/${formspreeId}` : site.contactEmail ? `https://formsubmit.co/${site.contactEmail}` : '';
 const fbSrc = `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(site.facebookPageForEmbed)}&tabs=timeline%2Cevents&width=500&height=700&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true`;
 const giscusReady = giscus.repo && giscus.repoId && giscus.categoryId;
 ---
@@ -21,9 +21,12 @@ const giscusReady = giscus.repo && giscus.repoId && giscus.categoryId;
           <h2 class="mt-2 text-3xl font-extrabold">Become a Lion</h2>
           <p class="mt-2 text-white/80">Tell us a little about yourself and a member will reach out to invite you to our next meeting ({site.meetings.schedule.toLowerCase()}).</p>
         </div>
-        <form id="join-form" class="grid gap-5 p-8 sm:grid-cols-2" action={formAction || undefined} method="POST" enctype={formAction.startsWith('mailto:') ? 'text/plain' : undefined}>
+        <form id="join-form" class="grid gap-5 p-8 sm:grid-cols-2" action={formAction || undefined} method="POST">
           <input type="hidden" name="_subject" value="New 'Become a Lion' inquiry" />
           <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+          <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
           <div><label class="label" for="f-first">First name</label><input class="input" id="f-first" name="first_name" required autocomplete="given-name" /></div>
           <div><label class="label" for="f-last">Last name</label><input class="input" id="f-last" name="last_name" required autocomplete="family-name" /></div>
           <div><label class="label" for="f-email">Email</label><input class="input" id="f-email" type="email" name="email" required autocomplete="email" /></div>
@@ -94,15 +97,13 @@ const giscusReady = giscus.repo && giscus.repoId && giscus.categoryId;
   const status = document.getElementById('form-status');
   form?.addEventListener('submit', async (e) => {
     const action = form.getAttribute('action') || '';
-    if (!action.startsWith('https://formspree.io')) {
-      if (!action) { e.preventDefault(); show('Our inquiry form is being set up. Please message us on Facebook in the meantime.', false); }
-      return;
-    }
+    if (!action) { e.preventDefault(); show('Our inquiry form is being set up. Please message us on Facebook in the meantime.', false); return; }
     e.preventDefault();
+    const endpoint = action.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/');
     const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
     btn.disabled = true;
     try {
-      const res = await fetch(action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error();
       form.reset();
       show("Thank you! A Lion will be in touch soon. We can't wait to meet you.", true);

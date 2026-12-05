@@ -6,7 +6,7 @@
   "city": "Island Lake, Illinois",
   "tagline": "We Serve",
   "founded": "",
-  "contactEmail": "",
+  "contactEmail": "islandlakelionsclub@gmail.com",
   "phone": "",
   "facebookUrl": "https://www.facebook.com/IslandLakeLionsClub",
   "facebookPageForEmbed": "https://www.facebook.com/IslandLakeLionsClub",
@@ -38,13 +38,29 @@
     "ctaHref": "/donate#sponsor"
   },
   "impact": [
-    { "value": "1,200+", "label": "Kids' vision screenings", "icon": "eye" },
-    { "value": "85", "label": "Hearing aids & eyeglasses provided", "icon": "ear" },
-    { "value": "$40K+", "label": "Returned to our community each year", "icon": "heart" },
-    { "value": "3,000+", "label": "Volunteer hours served", "icon": "hands" }
+    {
+      "value": "1,200+",
+      "label": "Kids' vision screenings",
+      "icon": "eye"
+    },
+    {
+      "value": "85",
+      "label": "Hearing aids & eyeglasses provided",
+      "icon": "ear"
+    },
+    {
+      "value": "$40K+",
+      "label": "Returned to our community each year",
+      "icon": "heart"
+    },
+    {
+      "value": "3,000+",
+      "label": "Volunteer hours served",
+      "icon": "hands"
+    }
   ],
   "integrations": {
-    "_formspree": "Create a free form at formspree.io and paste its ID (the part after /f/), e.g. xyzabcd",
+    "_formspree": "Optional. If formspreeId is empty, the membership form emails contactEmail via FormSubmit.co (free, no account; click the one-time activation email it sends on the first submission). Paste a Formspree form ID here to use Formspree instead.",
     "formspreeId": "",
     "_zeffy": "In Zeffy: your donation form > Share > Embed. Paste only the iframe src URL here.",
     "zeffyEmbedUrl": "",
