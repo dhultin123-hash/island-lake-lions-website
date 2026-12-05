@@ -8,6 +8,7 @@ const items = {
   'ice-fishing-derby': ['Ice Fishing Derby', ['#0b3a75', '#5fa8d3'], 3],
   'spaghetti-supper-santa': ['Spaghetti Supper with Santa', ['#7f1d1d', '#00338D'], 2],
   'community-projects': ['Community Projects', ['#00338D', '#7A2E8E'], 2],
+  'lionism': ['Lionism', ['#00338D', '#EBB700'], 5],
 };
 for (const [id, [title, [a, b], n]] of Object.entries(items)) {
   for (let i = 1; i <= n; i++) {

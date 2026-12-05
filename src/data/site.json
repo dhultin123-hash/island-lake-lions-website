@@ -25,7 +25,9 @@
   "images": {
     "hero": "https://static.wixstatic.com/media/970e05_4e5af2c210a04293b21ee8edba312dd5~mv2.jpg/v1/fill/w_1920,h_1080,al_c,q_85/970e05_4e5af2c210a04293b21ee8edba312dd5~mv2.jpg",
     "donate": "https://static.wixstatic.com/media/970e05_ac71d4b782734e85816f1a8ac4504ae0~mv2.png/v1/fill/w_1200,h_675,al_c,q_85/970e05_ac71d4b782734e85816f1a8ac4504ae0~mv2.png",
-    "join": "https://static.wixstatic.com/media/970e05_e5f0a6996e8e4c09980000b9135ac46f~mv2.jpg/v1/fill/w_1200,h_675,al_c,q_85/970e05_e5f0a6996e8e4c09980000b9135ac46f~mv2.jpg"
+    "join": "https://static.wixstatic.com/media/970e05_e5f0a6996e8e4c09980000b9135ac46f~mv2.jpg/v1/fill/w_1200,h_675,al_c,q_85/970e05_e5f0a6996e8e4c09980000b9135ac46f~mv2.jpg",
+    "heroLogo": "/images/lions-logo.png",
+    "_heroLogo": "Faded logo behind the homepage headline. Drop the official Lions International logo (PNG with transparent background) at public/images/lions-logo.png. Hidden automatically if the file is missing."
   },
   "featuredCampaign": {
     "eyebrow": "Now Fundraising",

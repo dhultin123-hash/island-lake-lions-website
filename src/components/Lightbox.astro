@@ -1,0 +1,47 @@
+---
+// Shared popup photo viewer. Any <button data-lb data-caption="..."> wrapping an <img>
+// opens it. Items inside a hidden [data-photo] wrapper are skipped (so filters work).
+import Icon from './Icon.astro';
+---
+<dialog id="lightbox" class="m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-lions-blue-dark/90 backdrop:backdrop-blur-sm">
+  <div class="relative flex h-[100dvh] w-[100vw] items-center justify-center p-4 sm:p-12">
+    <button id="lb-close" class="absolute right-4 top-4 z-10 rounded-full bg-white/10 p-3 text-white hover:bg-white/20" aria-label="Close"><Icon name="close" class="h-6 w-6" /></button>
+    <button id="lb-prev" class="absolute left-2 z-10 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 sm:left-6" aria-label="Previous photo"><Icon name="chevronLeft" class="h-7 w-7" /></button>
+    <figure class="flex max-h-full flex-col items-center">
+      <img id="lb-img" src="" alt="" class="max-h-[80vh] max-w-[85vw] rounded-xl object-contain shadow-2xl" />
+      <figcaption class="mt-4 max-w-2xl text-center text-white"><span id="lb-cap" class="font-semibold"></span> <span id="lb-count" class="ml-2 text-sm text-white/60"></span></figcaption>
+    </figure>
+    <button id="lb-next" class="absolute right-2 z-10 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 sm:right-6" aria-label="Next photo"><Icon name="chevronRight" class="h-7 w-7" /></button>
+  </div>
+</dialog>
+<script>
+  const dlg = document.getElementById('lightbox') as HTMLDialogElement;
+  const img = document.getElementById('lb-img') as HTMLImageElement;
+  const cap = document.getElementById('lb-cap')!;
+  const count = document.getElementById('lb-count')!;
+  const items = () => [...document.querySelectorAll<HTMLButtonElement>('[data-lb]')].filter((b) => !b.closest<HTMLElement>('[data-photo]')?.hidden);
+  let current = 0;
+  function show(i: number) {
+    const list = items();
+    if (!list.length) return;
+    current = (i + list.length) % list.length;
+    const pic = list[current].querySelector('img')!;
+    img.src = pic.currentSrc || pic.src; img.alt = pic.alt;
+    cap.textContent = list[current].dataset.caption || pic.alt;
+    count.textContent = `${current + 1} / ${list.length}`;
+  }
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-lb]');
+    if (!b) return;
+    show(items().indexOf(b)); dlg.showModal();
+  });
+  document.getElementById('lb-prev')!.addEventListener('click', () => show(current - 1));
+  document.getElementById('lb-next')!.addEventListener('click', () => show(current + 1));
+  document.getElementById('lb-close')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target === dlg.firstElementChild) dlg.close(); });
+  document.addEventListener('keydown', (e) => {
+    if (!dlg.open) return;
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+</script>
