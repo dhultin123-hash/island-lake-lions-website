@@ -36,6 +36,6 @@ Images go in `public/images/` (`leadership/`, `events/`, `gallery/<album>/`, `sp
 
 **Option B, Pages:** Workers & Pages → Create → Pages tab → Import an existing Git repository. Framework preset **Astro**, or **None** if Astro isn't listed, with Build command `npm run build` and Build output directory `dist`.
 
-After the first deploy, go to Settings → Domains & Routes (Workers) or Custom domains (Pages) and add `islandlakelionsclub.com`.
+After the first deploy, go to Settings → Domains & Routes (Workers) or Custom domains (Pages) and add `islandlakelions.org`.
 
 Every push to `main` redeploys automatically.

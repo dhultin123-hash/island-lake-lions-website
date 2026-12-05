@@ -57,7 +57,7 @@ export function icsDataUrl(e: ClubEvent) {
   const esc = (s: string) => s.replace(/[,;\\]/g, (c) => '\\' + c).replace(/\n/g, '\\n');
   const lines = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Island Lake Lions Club//Events//EN', 'BEGIN:VEVENT',
-    `UID:${e.id}@islandlakelionsclub.com`,
+    `UID:${e.id}@islandlakelions.org`,
     `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
     e.startTime ? `DTSTART;TZID=${TZ}:${stamp(e.date, e.startTime)}` : `DTSTART;VALUE=DATE:${stamp(e.date)}`,
     e.startTime ? `DTEND;TZID=${TZ}:${stamp(e.date, e.endTime || e.startTime)}` : '',
