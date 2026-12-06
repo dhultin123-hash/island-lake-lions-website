@@ -48,7 +48,7 @@
     {
       "id": "spaghetti-supper-santa",
       "title": "Spaghetti Supper with Santa",
-      "description": "Holiday dinner and photos with Santa.",
+      "description": "Holiday dinner, photos with Santa and the Christmas tree lighting.",
       "photos": [
         {
           "src": "/images/gallery/spaghetti-supper-santa/2026-full-house.jpg",
@@ -64,6 +64,21 @@
           "src": "/images/gallery/spaghetti-supper-santa/2026-serving-line.jpg",
           "alt": "A smiling Lioness volunteer in a purple club shirt at the spaghetti serving line",
           "caption": "Lioness volunteers keeping the spaghetti coming"
+        },
+        {
+          "src": "/images/gallery/spaghetti-supper-santa/2026-santa-visit-1.jpg",
+          "alt": "Two young guests posing with Santa beside a decorated Christmas tree",
+          "caption": "Visiting with Santa"
+        },
+        {
+          "src": "/images/gallery/spaghetti-supper-santa/2026-santa-visit-2.jpg",
+          "alt": "Three kids posing with Santa in front of a holiday backdrop",
+          "caption": "Smiles all around with Santa"
+        },
+        {
+          "src": "/images/lionism/2026-tree-lighting.jpg",
+          "alt": "A tall evergreen glowing with colorful lights at night as kids play nearby",
+          "caption": "Christmas tree lighting, Spaghetti Supper with Santa 2026"
         }
       ]
     },

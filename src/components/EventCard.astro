@@ -10,7 +10,7 @@ const fallbackBg = isLioness ? 'from-lioness to-lions-blue' : 'from-lions-blue t
 <article class="card card-hover group flex flex-col overflow-hidden" data-event data-category={e.category} data-fundraiser={String(e.fundraiser)} data-date={e.date}>
   <div class="relative aspect-[16/9] overflow-hidden">
     {e.flyer ? (
-      <img src={e.flyer} alt={`${e.title} flyer`} loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+      <img src={e.flyer} alt={`${e.title} flyer`} loading="lazy" class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />
     ) : (
       <div class={`flex h-full w-full items-end bg-gradient-to-br ${fallbackBg} p-5`}>
         <svg class="absolute -right-8 -top-8 h-40 w-40 text-white/10" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="8"/></svg>
@@ -37,7 +37,8 @@ const fallbackBg = isLioness ? 'from-lioness to-lions-blue' : 'from-lions-blue t
       {e.price && <li class="flex items-center gap-2"><Icon name="ticket" class="h-4 w-4 text-lions-gold" />{e.price}</li>}
     </ul>
     {!compact && <p class="mt-4 text-sm leading-relaxed text-slate-600">{e.description}</p>}
-    <div class="mt-auto pt-5">
+    <div class="mt-auto space-y-2 pt-5">
+      {e.flyerPdf && <a href={e.flyerPdf} target="_blank" rel="noopener" class="btn-blue w-full !py-2.5">View flyer (PDF)</a>}
       <details class="group/cal relative">
         <summary class="btn-ghost w-full cursor-pointer list-none !py-2.5 [&::-webkit-details-marker]:hidden"><Icon name="plus" class="h-4 w-4" /> Add to Calendar</summary>
         <div class="absolute bottom-full left-0 right-0 z-10 mb-2 overflow-hidden rounded-xl bg-white text-sm shadow-card-hover ring-1 ring-slate-200">

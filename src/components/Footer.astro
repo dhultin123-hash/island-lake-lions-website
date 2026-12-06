@@ -12,7 +12,7 @@ const year = new Date().getFullYear();
         <Emblem class="h-12 w-12" />
         <div>
           <p class="font-display text-lg font-extrabold text-white">{site.name}</p>
-          <p class="text-xs uppercase tracking-widest text-lions-gold">{site.district}</p>
+          <p class="text-xs uppercase tracking-widest text-lions-gold">{site.district}{site.founded && ` · Chartered ${site.founded}`}</p>
         </div>
       </div>
       <p class="mt-5 text-sm leading-relaxed">Neighbors serving neighbors in {site.city} through vision and hearing programs, youth support and community events.</p>
@@ -42,6 +42,7 @@ const year = new Date().getFullYear();
         <Icon name="shield" class="mt-0.5 h-6 w-6 shrink-0 text-lions-gold" />
         <p class="text-sm"><span class="font-semibold text-white">{site.foundation.name}</span> is a {site.foundation.status}. Donations are tax-deductible to the extent allowed by law.{site.foundation.ein && <> EIN {site.foundation.ein}.</>}</p>
       </div>
+      {site.mailingAddress && <p class="mt-4 text-sm">{site.mailingAddress}</p>}
       {site.contactEmail && <a href={`mailto:${site.contactEmail}`} class="mt-4 flex items-center gap-2 text-sm hover:text-white"><Icon name="mail" class="h-4 w-4" /> {site.contactEmail}</a>}
     </div>
   </div>

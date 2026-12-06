@@ -1,5 +1,5 @@
 {
-  "_readme": "One entry per event. category: 'lions' or 'lioness'. Set fundraiser: true to show it under the Fundraisers tab. Dates are YYYY-MM-DD; times are 24h HH:MM. flyer is optional: put the image in public/images/events/ and use '/images/events/your-file.jpg'. Sample dates below are estimates, so confirm them before launch.",
+  "_readme": "One entry per event. category: 'lions' or 'lioness'. Set fundraiser: true to show it under the Fundraisers tab. Dates are YYYY-MM-DD; times are 24h HH:MM. flyer (image) and flyerPdf are optional: put the image in public/images/events/ and use '/images/events/your-file.jpg'. Sample dates below are estimates, so confirm them before launch.",
   "events": [
     {
       "id": "spaghetti-supper-santa-2026",
@@ -14,22 +14,24 @@
       "description": "All-you-can-eat spaghetti, photos with Santa, a cookie table and holiday raffle baskets. Kids under 5 eat free.",
       "price": "$12 adults · $6 kids",
       "flyer": "",
-      "featured": true
+      "featured": true,
+      "flyerPdf": ""
     },
     {
       "id": "ice-fishing-derby-2027",
       "title": "Annual Ice Fishing Derby",
       "category": "lions",
       "fundraiser": true,
-      "date": "2027-02-13",
+      "date": "2027-02-06",
       "startTime": "07:00",
       "endTime": "14:00",
-      "location": "Island Lake (main boat launch)",
-      "address": "Island Lake, IL 60042",
-      "description": "Our signature winter fundraiser. Cash prizes for the biggest catch, kids' division, hot chili and a warming tent. Ice conditions permitting.",
-      "price": "$20 per hole · Kids free",
-      "flyer": "",
-      "featured": true
+      "location": "Eastway Park",
+      "address": "Eastway Park, Island Lake, IL 60042",
+      "description": "Hourly prizes for the longest fish in each category (largemouth bass, northern pike, crappie, channel catfish, perch, bluegill and all other species), with adult and children's divisions. Raffles include tip-ups, tackle, jig rods, gift certificates and a 50/50 cash raffle. Raffle and prize presentations start promptly at 3:00 PM at 3-D Bowl / Sideouts. Back-up date if the ice isn't safe: Saturday, February 13, 2027.",
+      "price": "Adults $20 · Kids 15 & under $5",
+      "flyer": "/images/events/2027-ice-fishing-derby-flyer.jpg",
+      "featured": true,
+      "flyerPdf": "/flyers/2027-ice-fishing-derby.pdf"
     },
     {
       "id": "easter-pancake-breakfast-2027",
@@ -44,7 +46,8 @@
       "description": "Fluffy pancakes, sausage and coffee, followed by an egg hunt by age group and a visit from the Easter Bunny.",
       "price": "$8 adults · $5 kids",
       "flyer": "",
-      "featured": true
+      "featured": true,
+      "flyerPdf": ""
     },
     {
       "id": "dinner-dance-2027",
@@ -59,7 +62,8 @@
       "description": "An evening of dinner, live music, dancing and silent auction prizes to support our vision and hearing programs.",
       "price": "Tickets $50",
       "flyer": "",
-      "featured": false
+      "featured": false,
+      "flyerPdf": ""
     },
     {
       "id": "lakefest-parade-2027",
@@ -74,7 +78,8 @@
       "description": "Find the Lions float and booth during Island Lake's Independence Day celebration. Stop by to say hello and learn how to join.",
       "price": "Free",
       "flyer": "",
-      "featured": false
+      "featured": false,
+      "flyerPdf": ""
     },
     {
       "id": "corn-fest-2027",
@@ -89,7 +94,8 @@
       "description": "Sweet corn by the dozen, brats, cold drinks, live music and family games. A summer favorite since day one.",
       "price": "Free admission",
       "flyer": "",
-      "featured": false
+      "featured": false,
+      "flyerPdf": ""
     },
     {
       "id": "plant-book-sale-2027",
@@ -104,7 +110,8 @@
       "description": "Hosted by the Lioness Branch. Shop fall mums, perennials and gently used books, and bring non-perishables for the local food pantry.",
       "price": "Free admission",
       "flyer": "",
-      "featured": false
+      "featured": false,
+      "flyerPdf": ""
     },
     {
       "id": "fall-meat-raffle-2027",
@@ -119,7 +126,8 @@
       "description": "Win steaks, roasts and more. Paddle raffles every 15 minutes plus a 50/50 drawing.",
       "price": "Paddles $1 each",
       "flyer": "",
-      "featured": false
+      "featured": false,
+      "flyerPdf": ""
     },
     {
       "id": "trunk-or-treat-2027",
@@ -134,7 +142,8 @@
       "description": "A safe, family-friendly Halloween with decorated trunks, candy and costume fun. Want to decorate a trunk? Contact the Lioness Branch.",
       "price": "Free",
       "flyer": "",
-      "featured": false
+      "featured": false,
+      "flyerPdf": ""
     }
   ]
 }

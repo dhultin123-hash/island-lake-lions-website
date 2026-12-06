@@ -5,7 +5,7 @@
   "district": "District 1-J",
   "city": "Island Lake, Illinois",
   "tagline": "We Serve",
-  "founded": "",
+  "founded": "1956",
   "contactEmail": "islandlakelionsclub@gmail.com",
   "phone": "",
   "facebookUrl": "https://www.facebook.com/IslandLakeLionsClub",
@@ -33,12 +33,13 @@
   "featuredCampaign": {
     "eyebrow": "Now Fundraising",
     "title": "Annual Ice Fishing Derby",
-    "date": "Saturday, February 13, 2027",
-    "description": "Our biggest winter tradition is back on the ice. Every ticket, raffle entry and sponsorship goes straight to local vision screenings, hearing aids and neighbors in need.",
+    "date": "Saturday, February 6, 2027 · 7 AM – 2 PM",
+    "description": "Our biggest winter tradition is back on the ice at Eastway Park. Hourly prizes, raffles and a 50/50, with every dollar going 100% back into our community. Back-up date: February 13.",
     "goal": 15000,
     "raised": 6200,
     "ctaLabel": "Sponsor the Derby",
-    "ctaHref": "/donate#sponsor"
+    "ctaHref": "/donate#sponsor",
+    "flyerPdf": "/flyers/2027-ice-fishing-derby.pdf"
   },
   "impact": [
     {
@@ -76,5 +77,6 @@
       "category": "General",
       "categoryId": ""
     }
-  }
+  },
+  "mailingAddress": "PO Box 58, Island Lake, IL 60042"
 }

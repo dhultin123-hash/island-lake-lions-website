@@ -21,6 +21,20 @@
   ],
   "photos": [
     {
+      "src": "/images/lionism/2026-tree-lighting.jpg",
+      "alt": "A tall evergreen glowing with colorful lights at night as kids play nearby",
+      "caption": "Tree lighting at Spaghetti Supper with Santa",
+      "date": "2026-12-05",
+      "tag": "out-and-about"
+    },
+    {
+      "src": "/images/gallery/spaghetti-supper-santa/2026-santa-visit-2.jpg",
+      "alt": "Three kids posing with Santa in front of a holiday backdrop",
+      "caption": "Santa's helpers, Spaghetti Supper 2026",
+      "date": "2026-12-05",
+      "tag": "fun"
+    },
+    {
       "src": "/images/gallery/spaghetti-supper-santa/2026-serving-line.jpg",
       "alt": "A smiling Lioness volunteer at the spaghetti serving line",
       "caption": "Serving up smiles at Spaghetti Supper with Santa",
@@ -40,20 +54,6 @@
       "caption": "Lions night out",
       "date": "2023-04",
       "tag": "fun"
-    },
-    {
-      "src": "/images/gallery/placeholders/lionism-3.svg",
-      "alt": "Placeholder photo",
-      "caption": "Out and about in Island Lake",
-      "date": "",
-      "tag": "out-and-about"
-    },
-    {
-      "src": "/images/gallery/placeholders/lionism-4.svg",
-      "alt": "Placeholder photo",
-      "caption": "Lending a hand",
-      "date": "",
-      "tag": "service"
     },
     {
       "src": "/images/gallery/placeholders/lionism-5.svg",
