@@ -35,11 +35,12 @@
     "title": "Annual Ice Fishing Derby",
     "date": "Saturday, February 6, 2027 · 7 AM – 2 PM",
     "description": "Our biggest winter tradition is back on the ice at Eastway Park. Hourly prizes, raffles and a 50/50, with every dollar going 100% back into our community. Back-up date: February 13.",
-    "goal": 15000,
-    "raised": 6200,
+    "goal": 0,
+    "raised": 0,
     "ctaLabel": "Sponsor the Derby",
     "ctaHref": "/donate#sponsor",
-    "flyerPdf": "/flyers/2027-ice-fishing-derby.pdf"
+    "flyerPdf": "/flyers/2027-ice-fishing-derby.pdf",
+    "_goal": "Set goal and raised (numbers) to show the progress bar; goal 0 hides it."
   },
   "impact": [
     {
