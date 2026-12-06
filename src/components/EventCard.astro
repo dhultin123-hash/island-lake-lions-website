@@ -37,6 +37,11 @@ const fallbackBg = isLioness ? 'from-lioness to-lions-blue' : 'from-lions-blue t
       {e.price && <li class="flex items-center gap-2"><Icon name="ticket" class="h-4 w-4 text-lions-gold" />{e.price}</li>}
     </ul>
     {!compact && <p class="mt-4 text-sm leading-relaxed text-slate-600">{e.description}</p>}
+    {e.contactEmail && (
+      <a href={`mailto:${e.contactEmail}?subject=${encodeURIComponent(e.title)}`} class="mt-4 flex items-center gap-2 text-sm font-semibold text-lions-blue hover:underline">
+        <Icon name="mail" class="h-4 w-4 text-lions-gold" /> Questions? Contact {e.contactName || e.contactEmail}
+      </a>
+    )}
     <div class="mt-auto space-y-2 pt-5">
       {e.flyerPdf && <a href={e.flyerPdf} target="_blank" rel="noopener" class="btn-blue w-full !py-2.5">View flyer (PDF)</a>}
       <details class="group/cal relative">

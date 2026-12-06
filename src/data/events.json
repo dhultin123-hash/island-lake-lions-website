@@ -1,5 +1,5 @@
 {
-  "_readme": "One entry per event. category: 'lions' or 'lioness'. Set fundraiser: true to show it under the Fundraisers tab. Dates are YYYY-MM-DD; times are 24h HH:MM. flyer (image) and flyerPdf are optional: put the image in public/images/events/ and use '/images/events/your-file.jpg'. Sample dates below are estimates, so confirm them before launch.",
+  "_readme": "One entry per event. category: 'lions' or 'lioness'. Set fundraiser: true to show it under the Fundraisers tab. Dates are YYYY-MM-DD; times are 24h HH:MM. flyer (image) and flyerPdf are optional: put the image in public/images/events/ and use '/images/events/your-file.jpg'. Sample dates below are estimates, so confirm them before launch. contactName/contactEmail are optional and show a 'Questions?' link on the card.",
   "events": [
     {
       "id": "spaghetti-supper-santa-2026",
@@ -15,7 +15,9 @@
       "price": "$12 adults · $6 kids",
       "flyer": "",
       "featured": true,
-      "flyerPdf": ""
+      "flyerPdf": "",
+      "contactName": "",
+      "contactEmail": ""
     },
     {
       "id": "ice-fishing-derby-2027",
@@ -31,7 +33,9 @@
       "price": "Adults $20 · Kids 15 & under $5",
       "flyer": "/images/events/2027-ice-fishing-derby-flyer.jpg",
       "featured": true,
-      "flyerPdf": "/flyers/2027-ice-fishing-derby.pdf"
+      "flyerPdf": "/flyers/2027-ice-fishing-derby.pdf",
+      "contactName": "Lion Geoff",
+      "contactEmail": "liongeoff@sbcglobal.net"
     },
     {
       "id": "easter-pancake-breakfast-2027",
@@ -47,7 +51,9 @@
       "price": "$8 adults · $5 kids",
       "flyer": "",
       "featured": true,
-      "flyerPdf": ""
+      "flyerPdf": "",
+      "contactName": "",
+      "contactEmail": ""
     },
     {
       "id": "dinner-dance-2027",
@@ -63,7 +69,9 @@
       "price": "Tickets $50",
       "flyer": "",
       "featured": false,
-      "flyerPdf": ""
+      "flyerPdf": "",
+      "contactName": "",
+      "contactEmail": ""
     },
     {
       "id": "lakefest-parade-2027",
@@ -79,7 +87,9 @@
       "price": "Free",
       "flyer": "",
       "featured": false,
-      "flyerPdf": ""
+      "flyerPdf": "",
+      "contactName": "",
+      "contactEmail": ""
     },
     {
       "id": "corn-fest-2027",
@@ -95,7 +105,9 @@
       "price": "Free admission",
       "flyer": "",
       "featured": false,
-      "flyerPdf": ""
+      "flyerPdf": "",
+      "contactName": "",
+      "contactEmail": ""
     },
     {
       "id": "plant-book-sale-2027",
@@ -111,7 +123,9 @@
       "price": "Free admission",
       "flyer": "",
       "featured": false,
-      "flyerPdf": ""
+      "flyerPdf": "",
+      "contactName": "",
+      "contactEmail": ""
     },
     {
       "id": "fall-meat-raffle-2027",
@@ -127,7 +141,9 @@
       "price": "Paddles $1 each",
       "flyer": "",
       "featured": false,
-      "flyerPdf": ""
+      "flyerPdf": "",
+      "contactName": "",
+      "contactEmail": ""
     },
     {
       "id": "trunk-or-treat-2027",
@@ -143,7 +159,9 @@
       "price": "Free",
       "flyer": "",
       "featured": false,
-      "flyerPdf": ""
+      "flyerPdf": "",
+      "contactName": "",
+      "contactEmail": ""
     }
   ]
 }
