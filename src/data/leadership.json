@@ -8,10 +8,34 @@
       "description": "Elected officers who lead the club's service and operations.",
       "accent": "gold",
       "people": [
-        { "name": "", "role": "President", "bio": "Leads club meetings and sets the service vision for the year.", "photo": "", "email": "" },
-        { "name": "", "role": "1st Vice President", "bio": "Supports the President and oversees committee activity.", "photo": "", "email": "" },
-        { "name": "", "role": "Secretary", "bio": "Keeps minutes, membership records and monthly reports.", "photo": "", "email": "" },
-        { "name": "", "role": "Treasurer", "bio": "Manages club and foundation finances and reporting.", "photo": "", "email": "" }
+        {
+          "name": "",
+          "role": "President",
+          "bio": "Leads club meetings and sets the service vision for the year.",
+          "photo": "",
+          "email": ""
+        },
+        {
+          "name": "",
+          "role": "1st Vice President",
+          "bio": "Supports the President and oversees committee activity.",
+          "photo": "",
+          "email": ""
+        },
+        {
+          "name": "",
+          "role": "Secretary",
+          "bio": "Keeps minutes, membership records and monthly reports.",
+          "photo": "",
+          "email": ""
+        },
+        {
+          "name": "",
+          "role": "Treasurer",
+          "bio": "Manages club and foundation finances and reporting.",
+          "photo": "",
+          "email": ""
+        }
       ]
     },
     {
@@ -20,12 +44,48 @@
       "description": "Guides club policy, budgets and long-range planning.",
       "accent": "blue",
       "people": [
-        { "name": "", "role": "Immediate Past President", "bio": "", "photo": "", "email": "" },
-        { "name": "", "role": "Membership Chair", "bio": "Welcomes new members and leads recruitment.", "photo": "", "email": "" },
-        { "name": "", "role": "Service Chair", "bio": "Coordinates hands-on community service projects.", "photo": "", "email": "" },
-        { "name": "", "role": "Marketing Chair", "bio": "Shares our story online and around town.", "photo": "", "email": "" },
-        { "name": "", "role": "Lion Tamer", "bio": "Keeps meetings running smoothly.", "photo": "", "email": "" },
-        { "name": "", "role": "Tail Twister", "bio": "Brings the fun (and the fines) to every meeting.", "photo": "", "email": "" }
+        {
+          "name": "",
+          "role": "Immediate Past President",
+          "bio": "",
+          "photo": "",
+          "email": ""
+        },
+        {
+          "name": "",
+          "role": "Membership Chair",
+          "bio": "Welcomes new members and leads recruitment.",
+          "photo": "",
+          "email": ""
+        },
+        {
+          "name": "",
+          "role": "Service Chair",
+          "bio": "Coordinates hands-on community service projects.",
+          "photo": "",
+          "email": ""
+        },
+        {
+          "name": "",
+          "role": "Marketing Chair",
+          "bio": "Shares our story online and around town.",
+          "photo": "",
+          "email": ""
+        },
+        {
+          "name": "",
+          "role": "Lion Tamer",
+          "bio": "Keeps meetings running smoothly.",
+          "photo": "",
+          "email": ""
+        },
+        {
+          "name": "",
+          "role": "Tail Twister",
+          "bio": "Brings the fun (and the fines) to every meeting.",
+          "photo": "",
+          "email": ""
+        }
       ]
     },
     {
@@ -34,10 +94,34 @@
       "description": "The Lioness Branch leads several of our signature community events.",
       "accent": "lioness",
       "people": [
-        { "name": "", "role": "Lioness President", "bio": "", "photo": "", "email": "" },
-        { "name": "", "role": "Lioness Vice President", "bio": "", "photo": "", "email": "" },
-        { "name": "", "role": "Lioness Secretary", "bio": "", "photo": "", "email": "" },
-        { "name": "", "role": "Lioness Treasurer", "bio": "", "photo": "", "email": "" }
+        {
+          "name": "",
+          "role": "Lioness President",
+          "bio": "",
+          "photo": "",
+          "email": ""
+        },
+        {
+          "name": "",
+          "role": "Lioness Vice President",
+          "bio": "",
+          "photo": "",
+          "email": ""
+        },
+        {
+          "name": "",
+          "role": "Lioness Secretary",
+          "bio": "",
+          "photo": "",
+          "email": ""
+        },
+        {
+          "name": "",
+          "role": "Lioness Treasurer",
+          "bio": "",
+          "photo": "",
+          "email": ""
+        }
       ]
     },
     {
@@ -46,20 +130,87 @@
       "description": "The volunteers who make our traditions happen.",
       "accent": "slate",
       "people": [
-        { "name": "", "role": "Ice Fishing Derby Chair", "bio": "", "photo": "", "email": "" },
-        { "name": "", "role": "Corn Fest Chair", "bio": "", "photo": "", "email": "" },
-        { "name": "", "role": "Pancake Breakfast Chair", "bio": "", "photo": "", "email": "" },
-        { "name": "", "role": "Dinner Dance Chair", "bio": "", "photo": "", "email": "" },
-        { "name": "", "role": "Spaghetti Supper Chair", "bio": "", "photo": "", "email": "" },
-        { "name": "", "role": "Vision & Hearing Chair", "bio": "", "photo": "", "email": "" }
+        {
+          "name": "",
+          "role": "Ice Fishing Derby Chair",
+          "bio": "",
+          "photo": "",
+          "email": ""
+        },
+        {
+          "name": "",
+          "role": "Corn Fest Chair",
+          "bio": "",
+          "photo": "",
+          "email": ""
+        },
+        {
+          "name": "",
+          "role": "Pancake Breakfast Chair",
+          "bio": "",
+          "photo": "",
+          "email": ""
+        },
+        {
+          "name": "",
+          "role": "Dinner Dance Chair",
+          "bio": "",
+          "photo": "",
+          "email": ""
+        },
+        {
+          "name": "",
+          "role": "Spaghetti Supper Chair",
+          "bio": "",
+          "photo": "",
+          "email": ""
+        },
+        {
+          "name": "",
+          "role": "Vision & Hearing Chair",
+          "bio": "",
+          "photo": "",
+          "email": ""
+        }
       ]
     }
   ],
   "roster": {
-    "_readme": "Full member roster shown at the bottom of the Leadership page. Add one entry per member. since is the year they joined (optional).",
+    "_readme": "Member roster flip cards on the Leadership page. One entry per member. Front shows name, branch and year joined; clicking flips to the photo and quote. photo: put headshots in public/images/roster/ and use '/images/roster/first-last.jpg' (square works best). All fields except name are optional. Delete the sample entries once real members are added.",
     "show": true,
     "members": [
-      { "name": "", "since": "", "branch": "Lions" }
+      {
+        "name": "Sample Lion",
+        "branch": "Lions",
+        "since": "2015",
+        "role": "Member",
+        "photo": "",
+        "quote": "I joined to give back to the town that raised me, and stayed for the friendships."
+      },
+      {
+        "name": "Sample Lioness",
+        "branch": "Lioness",
+        "since": "2019",
+        "role": "Member",
+        "photo": "",
+        "quote": "Nothing beats seeing a kid's face light up at Trunk or Treat."
+      },
+      {
+        "name": "Another Lion",
+        "branch": "Lions",
+        "since": "2022",
+        "role": "Member",
+        "photo": "",
+        "quote": "We Serve. Two words, and they say it all."
+      },
+      {
+        "name": "New Member",
+        "branch": "Lions",
+        "since": "2026",
+        "role": "Member",
+        "photo": "",
+        "quote": "My first Ice Fishing Derby won't be my last!"
+      }
     ]
   }
 }

@@ -1,0 +1,40 @@
+---
+// Flip card for a club member: front = name/branch, back = photo + quote. Click/tap or Enter/Space to flip.
+interface Member { name: string; branch?: string; since?: string; role?: string; photo?: string; quote?: string }
+interface Props { member: Member }
+const { member: m } = Astro.props;
+const initials = m.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+const isLioness = (m.branch || '').toLowerCase().startsWith('lioness');
+---
+<button type="button" class="group h-72 w-full cursor-pointer perspective-[1200px] text-left" data-flip aria-pressed="false" aria-label={`${m.name}: show photo and quote`}>
+  <span class="relative block h-full w-full transition-transform duration-700 transform-3d group-aria-pressed:rotate-y-180 motion-reduce:transition-none">
+    <!-- Front -->
+    <span class="card absolute inset-0 flex flex-col items-center justify-center overflow-hidden p-6 text-center backface-hidden">
+      <span class:list={['absolute inset-x-0 top-0 h-1.5', isLioness ? 'bg-lioness' : 'bg-lions-gold']}></span>
+      <span class:list={['flex h-20 w-20 items-center justify-center rounded-full font-display text-2xl font-extrabold text-white shadow-lg', isLioness ? 'bg-lioness' : 'bg-lions-blue']}>{initials}</span>
+      <span class="mt-5 block font-display text-lg font-bold text-ink">{m.name}</span>
+      {m.role && <span class="mt-0.5 block text-sm font-semibold text-lions-blue">{m.role}</span>}
+      <span class="mt-1 block text-xs text-slate-500">{[m.branch, m.since && `Member since ${m.since}`].filter(Boolean).join(' · ')}</span>
+      <span class="mt-5 inline-flex items-center gap-1.5 rounded-full bg-lions-gold-light px-3 py-1 text-xs font-semibold text-lions-blue transition group-hover:bg-lions-gold">
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        Tap to flip
+      </span>
+    </span>
+    <!-- Back -->
+    <span class:list={['absolute inset-0 flex items-center gap-5 overflow-hidden rounded-2xl p-6 text-white shadow-card rotate-y-180 backface-hidden', isLioness ? 'bg-gradient-to-br from-lioness to-lions-blue' : 'bg-gradient-to-br from-lions-blue to-lions-blue-dark']}>
+      <img src="/images/lions-logo.png" alt="" aria-hidden="true" class="pointer-events-none absolute -bottom-10 -right-10 w-40 opacity-10" />
+      <span class="relative h-24 w-24 shrink-0 sm:h-28 sm:w-28 overflow-hidden rounded-full ring-4 ring-lions-gold">
+        {m.photo ? (
+          <img src={m.photo} alt={m.name} loading="lazy" class="h-full w-full object-cover" />
+        ) : (
+          <span class="flex h-full w-full items-center justify-center bg-gradient-to-br from-lions-gold to-[#d9a300] font-display text-3xl font-extrabold text-lions-blue-dark">{initials}</span>
+        )}
+      </span>
+      <span class="relative block">
+        <span class="block font-display text-5xl leading-none text-lions-gold" aria-hidden="true">“</span>
+        <span class="-mt-2 block text-sm italic leading-relaxed text-white/95">{m.quote || 'Proud to serve Island Lake.'}</span>
+        <span class="mt-3 block text-xs font-bold uppercase tracking-wider text-lions-gold">— {m.name}</span>
+      </span>
+    </span>
+  </span>
+</button>
